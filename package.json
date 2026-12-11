@@ -1,0 +1,13 @@
+{
+  "name": "common-time",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A privacy-friendly, local-first meeting time finder for people in different time zones.",
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check src/time.js && node --check src/app.js && node --test",
+    "start": "python3 -m http.server 8000"
+  },
+  "license": "MIT"
+}

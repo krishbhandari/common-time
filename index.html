@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find a meeting time that works across time zones, without an account or server.">
+  <title>Common Time — privacy-friendly meeting time finder</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+  <header><p class="eyebrow">Open source · local-first · no account</p><h1>Common Time</h1>
+  <p>Find when everyone is available across time zones. Calculations stay in your browser.</p></header>
+  <form id="planner">
+    <div class="settings">
+      <label>Date <input id="date" type="date" required></label>
+      <label>Meeting length <select id="duration"><option value="30">30 minutes</option><option value="60" selected>1 hour</option><option value="90">90 minutes</option></select></label>
+    </div>
+    <div id="people"></div>
+    <div class="actions"><button type="button" id="add">Add person</button><button class="primary" type="submit">Find common times</button></div>
+  </form>
+  <section id="results" aria-live="polite" aria-labelledby="results-title"><h2 id="results-title">Results</h2><p>Add availability, then find common times.</p></section>
+  <div class="actions"><button type="button" id="share">Copy share link</button></div>
+  <p class="note">A share link contains the names and schedules you entered. Only send it to people who should see them. Times use your browser's IANA time-zone data, including daylight saving rules.</p>
+</main>
+<template id="person-template"><fieldset class="person"><legend></legend>
+<label>Name <input class="name" maxlength="60" required></label>
+<label>Time zone <select class="zone" required></select></label>
+<label>Available from <input class="start" type="time" required></label>
+<label>Until <input class="end" type="time" required></label>
+<button type="button" class="remove">Remove</button></fieldset></template>
+<script type="module" src="src/app.js"></script>
+</body></html>
